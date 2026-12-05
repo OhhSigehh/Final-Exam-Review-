@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Final Exam Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1ef;--fg:#1d2822;--mut:#5d6b63;--card:#fff;--line:#c9d2cc;--acc:#2f5d3a;--accfg:#fff;--ok:#1f7a3d;--okbg:#dff3e5;--bad:#b3261e;--badbg:#fbe3e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b17;--fg:#e6ece8;--mut:#9aa9a0;--card:#1e2822;--line:#33433a;--acc:#7fc48f;--accfg:#10190f;--ok:#7fd69a;--okbg:#1d3a28;--bad:#f2a29c;--badbg:#42211f}}
+:root[data-theme="dark"]{--bg:#141b17;--fg:#e6ece8;--mut:#9aa9a0;--card:#1e2822;--line:#33433a;--acc:#7fc48f;--accfg:#10190f;--ok:#7fd69a;--okbg:#1d3a28;--bad:#f2a29c;--badbg:#42211f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0}
+main{max-width:560px;margin:0 auto;padding:12vh 20px 40px}
+h1{font-size:clamp(2.6rem,12vw,4rem);line-height:1}
+.sub{color:var(--mut);margin:12px 0 28px}
+button{font:inherit;cursor:pointer}
+.go{background:var(--acc);color:var(--accfg);border:0;border-radius:6px;padding:14px 26px;font-weight:600}
+.go:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+dialog{width:min(600px,94vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:22px}
+dialog::backdrop{background:rgba(10,18,13,.6)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 20px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.q{font-size:1.15rem;font-weight:600;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.ghost{background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:12px 20px}
+.score{font:700 4rem/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:8px 0}
+.miss{border-top:1px solid var(--line);padding:10px 0;font-size:.95rem}.miss b{color:var(--ok)}
+</style></head><body>
+<main><h1>Final Exam Quiz</h1>
+<p class="sub">172 questions across Weapons, First Aid, Hygiene &amp; Sanitation, Disaster Management and Cyber Security. Each take draws 50 at random, with the questions and choices reshuffled.</p>
+<button class="go" id="start">Start 50-item exam</button></main>
+<dialog id="dlg"><div id="box"></div></dialog>
+<script>
+const D=`M16A1 caliber?|5.56 mm|7.62 mm|9 mm|.45
+M16A1 operating system?|Gas operated|Recoil operated|Blowback|Manual
+M16A1 muzzle velocity?|3,250 ft/s|2,800 ft/s|830 ft/s|1,500 ft/s
+M16A1 cyclic rate?|700–800 rds/min|150–200 rds/min|45–65 rds/min|12–15 rds/min
+M16A1 max range?|2,653 m|460 m|3,725 m|1,500 m
+M16A1 max effective range?|460 m|50 m|2,653 m|3,725 m
+M16A1 chamber pressure?|52,000 PSI|17,000 PSI|3,250 PSI|700 PSI
+M16A1 magazine capacity?|20 or 30 rounds|7 rounds|10 rounds|50 rounds
+Which ammo has a green tip?|Ball M855|Ball M193|Tracer M196|Blank M200
+Which ammo is for R4 only?|Ball M855|Ball M193|Tracer M196|Dummy M199
+Tracer M196 tip color?|Red/orange|Green|Violet|Black
+Dummy M199 is identified by?|Six grooves on case|Violet tip|Green tip|Red tip
+Blank M200 tip color?|Violet|Green|Red|Blue
+Steps in the cycle of operation?|8|6|10|4
+First step of the cycle?|Feeding|Chambering|Firing|Cocking
+Step right after Firing?|Extracting|Unlocking|Ejecting|Cocking
+Last step of the cycle?|Cocking|Ejecting|Unlocking|Feeding
+Immediate action mnemonic?|SPORTS|ABC|SAFE|FIRE
+In SPORTS, the first step?|Slap magazine|Pull handle|Observe|Shoot
+In SPORTS, “T” means?|Tap forward assist|Trigger|Test|Turn
+Failure to complete the cycle is a?|Stoppage|Malfunction|Misfire|Jam-check
+First step when clearing the rifle?|Safe direction|Remove magazine|Lock bolt open|Release bolt
+First pin pressed in disassembly?|Takedown pin|Pivot pin|Firing pin|Cam pin
+What falls when bolt carrier is withdrawn?|Charging handle|Selector|Trigger|Stock
+Lower receiver is disassembled only when?|Absolutely necessary|Every cleaning|Before firing|Never
+Wire brush stroke rule?|Never reverse in bore|Scrub back and forth|Spin it|Reverse each pass
+Part of upper receiver group?|Forward assist|Trigger|Pistol grip|Selector lever
+Part of lower receiver group?|Selector lever|Gas tube|Dust cover|Charging handle
+Part of bolt carrier assembly?|Extractor|Trigger guard|Hand guard|Stock
+M14 caliber?|7.62 mm|5.56 mm|.45|9 mm
+M14 muzzle velocity?|2,800 ft/s|3,250 ft/s|830 ft/s|1,500 ft/s
+M14 max range?|3,725 m|2,653 m|1,500 m|460 m
+M14 weight with full mag and cleaning kit?|10.1 lbs|6.5 lbs|11.85 lbs|7 lbs
+M14A1 is designed for?|Automatic fire|Sniping|Grenades only|Pistol use
+M14A1 spindle valve is for?|Grenade launching|Cooling|Cocking|Sighting
+M14 disassembles into how many groups?|3|2|4|5
+M14 parts are interchangeable except the?|Bolt|Stock|Barrel|Trigger
+M14 failure to unlock cause?|Spindle valve closed|Weak ejector spring|Broken extractor|Dented magazine
+M14 failure to eject cause?|Broken ejector/weak spring|Closed spindle valve|Dented magazine|Dirty ammo
+M14 failure to extract cause?|Broken extractor|Closed spindle valve|Dented magazine|Broken ejector
+M1911A1 was adopted in?|1911|1906|1910|1917
+M1911 was redesigned by?|John Browning|Samuel Colt|Luger|Garand
+M1911A1 magazine capacity?|7 rounds|20 rounds|10 rounds|15 rounds
+M1911A1 max effective range?|50 m|460 m|1,500 m|100 m
+M1911A1 operating system?|Recoil operated|Gas operated|Bolt action|Manual
+M1911A1 two main groups?|Barrel and receiver|Upper and lower|Bolt and stock|Slide and magazine
+M1911A1 max range?|1,500 m|50 m|2,653 m|460 m
+Pistol failure to fire: hammer falls but?|Primer not ignited|Round ejects|Slide locks|Magazine drops
+Unintentional interruption of the cycle?|Stoppage|Malfunction|Immediate action|Misfire
+M1911A1 trigger pull?|5–6½ lbs|4.5–7.5 lbs|2–3 lbs|10 lbs
+M16A1 weight, no mag/sling?|6.5 lbs|10.1 lbs|8 lbs|4 lbs
+M14 trigger pull?|4.5–7.5 lbs|5–6½ lbs|2–3 lbs|10 lbs
+M14 cyclic rate?|700–750 rpm|700–800 rpm|150–200 rpm|45–65 rpm
+Immediate care before a doctor arrives?|First aid|Surgery|Therapy|Rehab
+Number of life-saving steps?|4|3|5|6
+First life-saving step?|Stop the bleeding|Protect the wound|Treat shock|Restore breathing
+Which is NOT a life-saving step?|Give medicine|Stop bleeding|Protect wound|Restore breathing
+ABC stands for?|Airway, Breathing, Circulation|Alert, Bleeding, Care|Assess, Bandage, Cover|Air, Blood, Cardio
+Shock position?|Head lower than body|Head raised|Sitting up|Standing
+Drink for shock victim?|Warm non-alcoholic fluids|Alcohol|Cold water|None, ever
+Wound with broken skin?|Open wound|Closed wound|Fracture|Burn
+Scraping wound, little bleeding?|Abrasion|Incision|Laceration|Avulsion
+Cut by a sharp object?|Incised|Abrasion|Lacerated|Puncture
+Jagged, blunt tear?|Lacerated|Incised|Abrasion|Puncture
+Pin, icepick or nail wound; tetanus risk?|Puncture|Abrasion|Incised|Closed
+Tearing away of tissue, e.g. bites?|Avulsion|Abrasion|Incision|Puncture
+Two complications of wounds?|Bleeding and infection|Shock and burns|Fever and cough|Cramps and rash
+First method to control bleeding?|Direct pressure|Tourniquet|Pressure point|Splint
+Last-resort bleeding control?|Tourniquet|Elevation|Direct pressure|Pressure point
+Pressure points rarely used beyond?|15 minutes|1 hour|2 minutes|3 hours
+Tourniquet placement?|Between wound and heart|Over the wound|Over a fracture|Below the wound
+Never place a tourniquet?|Over wound or fracture|Over smooth cloth|Just above wound|Checked often
+Fracture with no skin break?|Simple/closed|Compound/open|Complicated|Avulsion
+Fracture with wound to bone ends?|Compound/open|Simple/closed|Complicated|Incised
+Fracture injuring nerves or vessels?|Complicated|Simple|Compound|Closed
+Fracture treatment?|Immobilize (splint)|Massage|Walk it off|Stretch
+After first 5–10 breaths, rescue breathing rate?|12–20 per minute|5 per minute|30 per minute|1 per minute
+Infant rescue breathing: cover?|Nose and mouth|Mouth only|Nose only|Chin
+Poisonous snake bite marks?|2 fang marks|Row of small marks|No marks|Many scratches
+Poisonous snake eyes?|Elliptical|Round|Square|Closed
+Salt-water drowning causes?|Lung congestion|Lung collapse|Cramps|Hypothermia
+Fresh-water drowning causes?|Lung collapse|Lung congestion|Shock|Burns
+Burn with blisters?|2nd degree|1st degree|3rd degree|4th degree
+Burn with redness, swelling, pain only?|1st degree|2nd degree|3rd degree|Chemical
+3rd-degree burn, clothing stuck?|Don’t pull; cut around|Pull it off|Soak off|Rub it
+Poisoning first aid?|Induce vomiting|Give alcohol|Do nothing|Run
+Improvised litter?|Jacket and poles|Single belt|Rope only|Piggyback
+Two-man carry?|Chair carry|Fireman’s carry|Drag|Piggyback
+Science of health prevention and maintenance?|Hygiene|Sanitation|Medicine|Nutrition
+Measures to preserve one’s own health?|Personal hygiene|Sanitation|Camp discipline|First aid
+Health is physical, mental and?|Social well-being|Spiritual|Financial|Moral
+Science of measures that prevent disease?|Sanitation|Hygiene|Pathology|Therapy
+Field sanitation factors?|Water, food, wastes, insects, housing|Water, air, light|Food, sleep|Pay, rank
+Longest time without water?|4–5 days|1–2 days|10 days|14 days
+Chemical water germicide?|Chlorine|Salt|Sugar|Alcohol
+Iodine per gallon of water?|8–10 drops|1–2 drops|20–30 drops|1 cup
+Boiling time (lecture slide)?|30 minutes|5 minutes|1 minute|2 hours
+Usually contaminated water source?|Surface water|Rain|Underground|Public supply
+TB, cough, cold are?|Respiratory diseases|Intestinal|Insect-borne|VD
+Malaria, dengue, typhoid are?|Insect-bite diseases|Respiratory|Intestinal|Skin
+Athlete’s foot is?|Dermatophytosis|Malaria|TB|Typhoid
+One of the 5 F’s?|Flies|Fever|Fire|Fear
+Latrine for short bivouac or FTX?|Straddle trench|Deep pit|Pail|Bore hole
+Latrine for longer periods?|Deep pit|Straddle trench|Cat pit|Pail
+Latrine during march or patrol?|Bore hole (cat pit)|Deep pit|Pail|Straddle trench
+Latrine for hard ground or high water table?|Pail|Deep pit|Straddle trench|Cat pit
+Pit for liquid waste?|Urine soaked pit|Pail|Deep pit|Cat pit
+Latrine distance from mess and water?|100 yards|10 yards|20 yards|50 yards
+Latrines are cleaned how often?|4 times a day|Once a day|Weekly|Monthly
+Pairs of socks for a march?|5 pairs|1 pair|2 pairs|10 pairs
+Wet socks should be?|Changed ASAP|Dried while worn|Kept on|Ignored
+Bathe how often?|Daily|Weekly|Monthly|Yearly
+Teeth brushing minimum?|2 times a day|Once a week|Once a day|5 times a day
+Underclothes changed at least?|Twice a week|Once a month|Once a week|Never
+Wash hands when?|Before eating|Never|Only after bath|Once daily
+Washing points relative to drinking points?|Downstream|Upstream|Same spot|Anywhere
+Prevent malaria with?|Mosquito net and tablets|Alcohol|Salt|Cold bath
+Who sets the hygiene example?|Leaders|Medics only|Nobody|Visitors
+Most frequent disaster in the Philippines?|Typhoon|Earthquake|Tsunami|Drought
+Share of rainfall from typhoons?|47%|10%|90%|25%
+Tsunami height up to?|4 m|40 m|1 m|100 m
+Which is man-made?|Oil spill|Typhoon|Earthquake|Drought
+Landslide of Feb 2006?|Southern Leyte|Baguio|Cebu|Davao
+Capability-building stage?|Development|Prevention|Recovery|Mitigation
+River de-silting is under?|Mitigation|Prevention|Development|Recovery
+Recovery order?|Restoration, Rehabilitation, Reconstruction|Reconstruction, Restoration, Rehabilitation|Rehabilitation, Restoration, Reconstruction|Reconstruction, Rehabilitation, Restoration
+“Threat” in Preparedness means?|Identify hazards|Evacuate|Rebuild|Repair
+Disaster Impact response goal?|Save lives|Rebuild|Collect data|Plan
+Official with overall responsibility?|Commander|PIO|Safety Officer|Liaison
+Single media contact?|Public Information Officer|Safety Officer|Liaison Officer|Operations
+Identifies and fixes safety issues?|Safety Officer|PIO|Liaison Officer|Logistics
+Agency-to-agency contact?|Liaison Officer|PIO|Safety Officer|Administration
+Tracks costs?|Administration|Operations|Logistics|PIO
+Plans and executes the Incident Action Plan?|Operations|Logistics|Administration|Liaison
+Provides support?|Logistics|Operations|Administration|PIO
+Army units with fire trucks?|HPA and Inf Div|Engr Bde|Signal Group|All battalions
+Army waterborne rescue unit?|DEAR Coy|Canine Coy|Signal Bn|Engr Bde
+Army NBC capability?|None|Full|Limited|Regimental
+Victim-tracking unit?|Army Canine Coy|DEAR Coy|HPA|Signal Group
+Engineer Brigade composition?|3 Construction Bns + 1 Support Bn|2 + 2|1 + 3|4 Support Bns
+Who may add security forces?|Reservists|Foreign troops|Media|NGOs
+An AFP disaster task?|Assist evacuation|Collect taxes|Run elections|Print news
+Weakest link in security?|End users|Servers|Firewalls|Routers
+CIA in security?|Confidentiality, Integrity, Availability|Control, Identity, Access|Code, Internet, Authority|Cyber, Information, Alert
+Minimum password length?|8 characters|4 characters|6 characters|12 characters
+Password character types required?|3 of 4|1 of 4|All 4|2 of 4
+Password change interval?|90 days|30 days|1 year|Never
+Avoid in passwords?|Dictionary words|Mixed case|Numbers|Special characters
+Password compromised?|Change it, inform ISO|Wait|Ignore|Share it
+Peeking over a shoulder?|Shoulder surfing|Phishing|Spoofing|Tailgating
+Accountable for your account?|You|IT only|Supervisor|Nobody
+Confidentiality breach example?|Leaving PC without logging off|Locking screen|Encrypting|Shredding
+Before disposing of a computer?|Remove all data|Delete files|Nothing|Rename it
+“Delete” does what?|Doesn’t erase all traces|Erases everything|Encrypts|Backs up
+Unsure about releasing information?|Consult supervisor|Release it|Post online|Ignore
+E-mail is like?|A postcard|A sealed letter|A vault|A locker
+Private info by e-mail only if?|Encrypted|Short|Marked urgent|CC’d
+Chain letters?|Delete, don’t forward|Forward|Reply all|Print
+Risky attachment type?|.exe|.txt|.png|.jpg
+Copies itself and uses memory?|Worm|Trojan|Hoax|Spyware
+Disguised as a harmless program?|Trojan horse|Worm|Virus|Hoax
+Not a virus but harmful if followed?|Hoax|Worm|Trojan|Spyware
+Public P2P risk?|Spyware|Faster files|Cleaner PC|Safer sharing
+Virus symptom?|Slow computer|Fast boot|More space|Bright screen
+Antivirus rule?|Never disable|Disable to speed up|Update yearly|Optional
+Best way to report an incident?|Phone or in person|E-mail|Social media|Post it
+Discuss an incident with?|Need-to-know only|Media|Everyone|The public
+Social engineering is?|Manipulating trust|Hardware hack|Cable fault|Encryption
+Last line of defense?|You|Firewall|Antivirus|ISO
+Ethics means?|Understanding effects of actions|Rules only|Technology|Law only
+Misuse example?|Chain letters|Work e-mail|Backups|Updates
+Personal use of government systems?|Keep minimal|Unlimited|Encouraged|Required`;
+const Q=D.trim().split("\n").map(l=>{const a=l.split("|");return{q:a[0],a:a[1],o:a.slice(1)}});
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dlg=document.getElementById("dlg"),box=document.getElementById("box");
+let qs,i,s,miss;
+function take(){qs=sh(Q).slice(0,50).map(x=>({...x,o:sh(x.o)}));i=0;s=0;miss=[];show();if(!dlg.open)dlg.showModal()}
+function show(){const x=qs[i];box.innerHTML=`<div class="top"><span>Question ${i+1} of ${qs.length}</span><span>Score ${s}</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><p class="q"></p><div id="os"></div><div class="row"><button class="ghost" id="x">Quit</button><button class="go" id="n" disabled>${i==qs.length-1?"See result":"Next"}</button></div>`;
+box.querySelector(".q").textContent=x.q;const os=box.querySelector("#os");
+x.o.forEach(t=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{os.querySelectorAll(".opt").forEach(e=>{e.disabled=true;if(e.textContent==x.a)e.classList.add("ok")});if(t==x.a)s++;else{b.classList.add("no");miss.push(x)}box.querySelector(".top span:last-child").textContent="Score "+s;box.querySelector("#n").disabled=false;box.querySelector("#n").focus()};os.append(b)});
+box.querySelector("#x").onclick=()=>dlg.close();box.querySelector("#n").onclick=()=>{++i<qs.length?show():done()}}
+function done(){const p=Math.round(s/qs.length*100);box.innerHTML=`<h2>Exam complete</h2><div class="score">${s}/${qs.length}</div><p class="sub">${p}% correct${miss.length?`. Review the ${miss.length} you missed:`:". Perfect run."}</p><div id="m"></div><div class="row"><button class="ghost" id="c">Close</button><button class="go" id="r">Take a new exam</button></div>`;
+const m=box.querySelector("#m");miss.forEach(x=>{const d=document.createElement("div");d.className="miss";d.append(x.q+" ");const b=document.createElement("b");b.textContent=x.a;d.append(b);m.append(d)});
+box.querySelector("#c").onclick=()=>dlg.close();box.querySelector("#r").onclick=take}
+document.getElementById("start").onclick=take;
+</script></body></html>
